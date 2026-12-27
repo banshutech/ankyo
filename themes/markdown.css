@@ -1,0 +1,12 @@
+body[data-vscode-theme-id="Ankyo"]  { color: #E1E4EA; }
+body[data-vscode-theme-id="Ankyo"] :is(h1, h2, h3, h4, h5, h6) { color: #50CEFF; }
+body[data-vscode-theme-id="Ankyo"] blockquote { color: #BFC4CD; background: #1F2127; border-color: #2B99CE; }
+body[data-vscode-theme-id="Ankyo"] :not(pre) > code { color: #59C88A; background: #383D47; }
+body[data-vscode-theme-id="Ankyo"] pre { color: #BFC4CD; background: #1F2127; }
+body[data-vscode-theme-id="Ankyo"] pre code { color: #BFC4CD; }
+body[data-vscode-theme-id="Ankyo"] .hljs-comment { color: #E1E4EA; font-style: normal; }
+body[data-vscode-theme-id="Ankyo"] :is(.hljs-keyword, .hljs-literal, .hljs-tag, .hljs-name) { color: #A299FB; }
+body[data-vscode-theme-id="Ankyo"] :is(.hljs-title, .hljs-section) { color: #50CEFF; }
+body[data-vscode-theme-id="Ankyo"] :is(.hljs-type, .hljs-built_in, .hljs-class, .hljs-attr) { color: #59C88A; }
+body[data-vscode-theme-id="Ankyo"] :is(.hljs-string, .hljs-number, .hljs-symbol) { color: #E8E97E; }
+body[data-vscode-theme-id="Ankyo"] :is(.hljs-variable, .hljs-params, .hljs-subst, .hljs-operator, .hljs-punctuation) { color: #BFC4CD; }
