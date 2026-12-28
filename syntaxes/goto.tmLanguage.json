@@ -1,0 +1,10 @@
+{
+  "scopeName": "ankyo.goto.injection",
+  "injectionSelector": "L:source.c -comment -string",
+  "patterns": [
+    {
+      "match": "\\bgoto\\b",
+      "name": "keyword.control.goto.c"
+    }
+  ]
+}

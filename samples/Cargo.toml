@@ -1,0 +1,10 @@
+# rust-analyzer が自分のコードと外部のコードを区別するために必要
+[package]
+name = "sample"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sample"
+path = "sample.rs"

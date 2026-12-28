@@ -2,7 +2,7 @@
   "name": "ankyo",
   "displayName": "Ankyo",
   "description": "A dark theme that uses red and orange only for risky code.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "banshutech",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -23,6 +23,7 @@
   "files": [
     "LICENSE",
     "images/icon.png",
+    "syntaxes",
     "themes"
   ],
   "scripts": {
@@ -35,6 +36,15 @@
         "label": "Ankyo",
         "uiTheme": "vs-dark",
         "path": "./themes/ankyo-color-theme.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "ankyo.goto.injection",
+        "path": "./syntaxes/goto.tmLanguage.json",
+        "injectTo": [
+          "source.c"
+        ]
       }
     ],
     "markdown.previewStyles": [

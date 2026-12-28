@@ -1,25 +1,25 @@
 import { writeFileSync } from "node:fs";
 
-const text = "#E1E4EA";
-const code = "#BFC4CD";
-const symbol = "#9A9AA2";
-const hint = "#949CAB";
-const keyword = "#A299FB";
-const func = "#50CEFF";
-const type = "#59C88A";
-const value = "#E8E97E";
-const externalFunc = "#2B99CE";
-const externalType = "#589F70";
+const text = "#E8EBF0";
+const code = "#CDD2DA";
+const symbol = "#ABADB5";
+const hint = "#A0A8B6";
+const keyword = "#ABA2FD";
+const func = "#76E1FB";
+const type = "#56D1A3";
+const value = "#D6D583";
+const externalFunc = "#639AE4";
+const externalType = "#4D9DAA";
 
-const caution = "#F2A53F";
-const danger = "#FE6044";
+const caution = "#F7A943";
+const danger = "#FF6850";
 
-const bg = "#24272E";
-const panel = "#1F2127";
-const line = "#2C3038";
-const select = "#3F495C";
-const border = "#383D47";
-const outline = "#565E6C";
+const bg = "#2A2E36";
+const panel = "#262930";
+const line = "#333740";
+const select = "#455064";
+const border = "#3F444F";
+const outline = "#5D6574";
 const focus = "#7F9BCB";
 const accent = "#4C6189";
 const accentHover = "#587099";
@@ -245,8 +245,8 @@ const rule = (name, scope, foreground, fontStyle) => ({
 
 const tokenColors = [
   rule("Plain", ["source", "meta.embedded", "variable", "support.variable", "entity.name.namespace", "entity.name.scope-resolution"], code),
-  rule("Symbols", ["punctuation", "keyword.operator", "storage.modifier.pointer", "storage.modifier.reference"], symbol),
-  // Without "source", rust-analyzer would color `mut` as a keyword
+  // Without "source", the C/C++ extension would color `delete` as a symbol
+  rule("Symbols", ["punctuation", "source keyword.operator", "storage.modifier.pointer", "storage.modifier.reference", "source storage.modifier.array"], symbol),
   rule("Keywords", [
     "source keyword",
     "source keyword.operator.new",
@@ -262,9 +262,18 @@ const tokenColors = [
     "source entity.name.type.lifetime",
     "entity.name.tag",
   ], keyword),
-  rule("Constants", ["constant", "support.constant", "variable.other.constant", "variable.other.enummember"], value),
+  rule("Constants", [
+    "constant",
+    "support.constant",
+    "variable.other.constant",
+    "variable.other.enummember",
+    "source.c keyword.other.unit",
+    "source.cpp keyword.other.unit",
+  ], value),
   rule("Strings", ["string", "punctuation.definition.string", "storage.type.string.python"], value),
-  rule("Functions", ["entity.name.function", "support.function", "meta.function-call.generic.python", "punctuation.definition.decorator"], func),
+  // Without "source", the C/C++ extension would color every macro as a function, even types and constants
+  rule("Functions", ["source entity.name.function", "support.function", "meta.function-call.generic.python", "punctuation.definition.decorator"], func),
+  rule("Macro definitions", ["source entity.name.function.preprocessor"], code),
   rule("Types", [
     "entity.name.type",
     "entity.name.class",
@@ -273,13 +282,14 @@ const tokenColors = [
     "support.class",
     "storage.type.primitive.rust",
     "storage.type.numeric.rust",
-    "storage.type.built-in",
     "storage.type.cs",
     "storage.type.java",
   ], type),
+  rule("C built-in types", ["source storage.type.built-in"], externalType),
+  rule("C format placeholders", ["source.c constant.other.placeholder", "source.cpp constant.other.placeholder"], symbol),
   rule("Data keys", ["entity.name.tag.yaml", "entity.name.section", "entity.other.attribute-name", "variable.other.key.toml"], type),
   rule("Comments", ["comment", "punctuation.definition.comment", "string.quoted.docstring", "string.quoted.docstring punctuation.definition.string"], text),
-  rule("Caution", ["source storage.modifier.mut", "source.cpp keyword.operator.new", "source storage.modifier.declaration.python"], caution),
+  rule("Caution", ["source storage.modifier.declaration.python"], caution),
   rule("Danger", [
     "source keyword.operator.cast.reinterpret_cast",
     "source keyword.operator.cast.const_cast",
@@ -287,7 +297,6 @@ const tokenColors = [
     "source keyword.control.goto",
     "source storage.type.asm",
   ], danger, "bold"),
-  rule("Invalid", ["invalid"], danger),
 
   rule("Heading", ["markup.heading", "markup.heading entity.name.section"], func, "bold"),
   rule("Heading marks", ["markup.heading punctuation.definition.heading"], symbol, ""),
@@ -321,6 +330,11 @@ const external = (kinds, color) =>
   ])));
 
 const semanticTokenColors = {
+  "function": func,
+  "method": func,
+  "decorator": func,
+  "macro:rust": func,
+  "operator:rust": symbol,
   "variable.mutable:rust": caution,
   "parameter.mutable:rust": caution,
   "operator.controlFlow:rust": caution,
@@ -330,6 +344,11 @@ const semanticTokenColors = {
   "variable.mutable.unsafe:rust": unsafe,
   ...external(["function", "method", "macro"], externalFunc),
   ...external(["struct", "enum", "union", "interface", "typeAlias", "derive", "enumMember"], externalType),
+
+  "label:c": caution,
+  "label:cpp": caution,
+  "operatorOverload:cpp": symbol,
+  "memberOperatorOverload:cpp": symbol,
 };
 
 const theme = {
