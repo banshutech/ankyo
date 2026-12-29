@@ -1,15 +1,16 @@
 import { writeFileSync } from "node:fs";
 
-const text = "#E8EBF0";
-const code = "#CDD2DA";
+const text = "#D6D9DF";
+const code = "#BFC4CD";
 const symbol = "#ABADB5";
 const hint = "#A0A8B6";
+const heading = "#B4CFE4";
 const keyword = "#ABA2FD";
-const func = "#76E1FB";
+const func = "#7DD2E8";
 const type = "#56D1A3";
 const value = "#D6D583";
-const externalFunc = "#639AE4";
-const externalType = "#4D9DAA";
+const externalFunc = "#6EA2EA";
+const externalType = "#62AAB6";
 
 const caution = "#F7A943";
 const danger = "#FF6850";
@@ -36,7 +37,7 @@ const colors = {
   "widget.shadow": "#00000033",
   "textLink.foreground": func,
   "textLink.activeForeground": func,
-  "textPreformat.foreground": type,
+  "textPreformat.foreground": text,
   "textPreformat.background": border,
   "textBlockQuote.border": externalFunc,
   "textBlockQuote.background": panel,
@@ -82,7 +83,8 @@ const colors = {
   "list.highlightForeground": func,
   "list.warningForeground": caution,
   "list.errorForeground": danger,
-  "list.inactiveSelectionBackground": line,
+  "list.inactiveSelectionForeground": text,
+  "list.inactiveSelectionBackground": border,
   "list.hoverBackground": line,
   "list.activeSelectionBackground": select,
   "tree.indentGuidesStroke": border,
@@ -101,7 +103,7 @@ const colors = {
   "activityBar.border": border,
   "activityBarBadge.background": accent,
   "activityBarBadge.foreground": onAccent,
-  "sideBar.foreground": text,
+  "sideBar.foreground": code,
   "sideBar.background": panel,
   "sideBar.border": border,
   "sideBarTitle.foreground": code,
@@ -222,8 +224,8 @@ const colors = {
   "terminal.ansiBrightRed": danger,
   "terminal.ansiGreen": type,
   "terminal.ansiBrightGreen": type,
-  "terminal.ansiYellow": caution,
-  "terminal.ansiBrightYellow": caution,
+  "terminal.ansiYellow": value,
+  "terminal.ansiBrightYellow": value,
   "terminal.ansiBlue": "#8FB4FA",
   "terminal.ansiBrightBlue": "#8FB4FA",
   "terminal.ansiMagenta": keyword,
@@ -298,7 +300,7 @@ const tokenColors = [
     "source storage.type.asm",
   ], danger, "bold"),
 
-  rule("Heading", ["markup.heading", "markup.heading entity.name.section"], func, "bold"),
+  rule("Heading", ["markup.heading", "markup.heading entity.name.section"], heading, "bold"),
   rule("Heading marks", ["markup.heading punctuation.definition.heading"], symbol, ""),
   rule("Bold", ["markup.bold", "strong"], undefined, "bold"),
   rule("Italic", ["markup.italic", "emphasis"], undefined, "italic"),
@@ -363,9 +365,10 @@ const theme = {
 
 const css = Object.entries({
   "": `color: ${text}`,
-  ":is(h1, h2, h3, h4, h5, h6)": `color: ${func}`,
+  ":is(h1, h2, h3, h4, h5, h6)": `color: ${heading}`,
+  ":is(p, li, blockquote)": "max-width: 40em",
   "blockquote": `color: ${code}; background: ${panel}; border-color: ${externalFunc}`,
-  ":not(pre) > code": `color: ${type}; background: ${border}`,
+  ":not(pre) > code": `color: ${text}; background: ${border}`,
   "pre": `color: ${code}; background: ${panel}`,
   "pre code": `color: ${code}`,
   ".hljs-comment": `color: ${text}; font-style: normal`,

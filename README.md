@@ -8,6 +8,15 @@ A dark theme for VS Code that uses red and orange only for risky code.
 
 Download the `.vsix` from [Releases](https://github.com/banshutech/ankyo/releases), run "Install from VSIX...", then select the theme with `Ctrl+K` `Ctrl+T`. Rust highlighting requires rust-analyzer, and C and C++ highlighting requires Microsoft's C/C++ extension.
 
+## Build
+
+Requires [Bun](https://bun.sh/). Edit the colors in `build.js`, not the files in `themes/`, which are generated from it.
+
+```sh
+bun run build    # regenerate themes/
+bun run package  # build, then create the .vsix
+```
+
 ## License
 
 [MIT](LICENSE), except the icon, which is adapted from [Irasutoya](https://www.irasutoya.com/).
