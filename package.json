@@ -22,6 +22,7 @@
   ],
   "files": [
     "LICENSE",
+    "extension.js",
     "images/icon.png",
     "syntaxes",
     "themes"
@@ -29,6 +30,19 @@
   "scripts": {
     "build": "bun build.js",
     "package": "bun run build && bunx --bun @vscode/vsce package --no-dependencies"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
   },
   "contributes": {
     "themes": [

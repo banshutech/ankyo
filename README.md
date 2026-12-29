@@ -17,6 +17,8 @@ bun run build    # regenerate themes/
 bun run package  # build, then create the .vsix
 ```
 
+Run `git config core.hooksPath .githooks` once per clone to rebuild the theme and reinstall it in VS Code Insiders after every commit; open windows then offer to reload. Pushing a tag such as `v0.3.0`, matching the version in `package.json`, publishes the `.vsix` to Releases.
+
 ## License
 
 [MIT](LICENSE), except the icon, which is adapted from [Irasutoya](https://www.irasutoya.com/).
