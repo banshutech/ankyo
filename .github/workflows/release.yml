@@ -8,15 +8,21 @@ permissions:
   contents: write
 
 jobs:
-  draft:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
       - name: タグと package.json のバージョンが同じか
         run: test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
       - run: bun run package
-      - name: 下書きのリリース
-        run: gh release create "$GITHUB_REF_NAME" ./*.vsix --draft --verify-tag --title "Ankyo ${GITHUB_REF_NAME#v}"
+      - name: 前のリリースからの変更点
+        run: |
+          previous=$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^")
+          git log --format='- %s' "$previous..$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+      - name: 公開
+        run: gh release create "$GITHUB_REF_NAME" ./*.vsix --verify-tag --title "Ankyo ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"
         env:
           GH_TOKEN: ${{ github.token }}
