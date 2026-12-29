@@ -1,0 +1,22 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: タグと package.json のバージョンが同じか
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
+      - run: bun run package
+      - name: 下書きのリリース
+        run: gh release create "$GITHUB_REF_NAME" ./*.vsix --draft --verify-tag --title "Ankyo ${GITHUB_REF_NAME#v}"
+        env:
+          GH_TOKEN: ${{ github.token }}
