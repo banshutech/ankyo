@@ -2,9 +2,9 @@
 [package]
 name = "sample"
 version = "0.0.0"
-edition = "2021"
+edition = "2024"
 publish = false
 
 [[bin]]
 name = "sample"
-path = "sample.rs"
+path = "samples/sample.rs"
